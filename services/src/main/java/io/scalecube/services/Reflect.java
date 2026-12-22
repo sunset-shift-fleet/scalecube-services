@@ -65,9 +65,10 @@ public final class Reflect {
   public static Class<?> parameterizedReturnType(Method method) {
     Type type = method.getGenericReturnType();
     if (type instanceof ParameterizedType) {
+      ParameterizedType parameterizedType = (ParameterizedType) type;
       try {
         return Class.forName(
-            (((ParameterizedType) type).getActualTypeArguments()[0]).getTypeName());
+            (parameterizedType.getActualTypeArguments()[0]).getTypeName());
       } catch (ClassNotFoundException e) {
         return Object.class;
       }

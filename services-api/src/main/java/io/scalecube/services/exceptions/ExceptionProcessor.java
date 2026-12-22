@@ -24,7 +24,8 @@ public class ExceptionProcessor {
     int errorType = DEFAULT_ERROR_CODE;
 
     if (throwable instanceof ServiceException) {
-      errorCode = ((ServiceException) throwable).errorCode();
+      ServiceException exception = (ServiceException) throwable;
+      errorCode = exception.errorCode();
       if (throwable instanceof BadRequestException) {
         errorType = BadRequestException.ERROR_TYPE;
       } else if (throwable instanceof UnauthorizedException) {

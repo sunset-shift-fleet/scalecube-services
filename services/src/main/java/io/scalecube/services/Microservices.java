@@ -334,7 +334,7 @@ public class Microservices {
               .filter(config -> config.gatewayClass() == gatewayClass)
               .findFirst();
 
-      if (!result.isPresent()) {
+      if (result.isEmpty()) {
         throw new IllegalArgumentException(
             "Didn't find gateway address under name: '"
                 + name
